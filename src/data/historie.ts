@@ -19,46 +19,56 @@ export type Historia = {
   zCzym: string;
   coZrobilismy: string;
   coSieZmienilo: string;
-  sesje: string;
+  /** Np. „4 sesje · 5 tygodni” - puste, jeśli nieznane */
+  sesje?: string;
   /** Dwa krótkie filmy 9:16 w pętli, pokazywane obok siebie */
   wideo: { przed: Klip; po: Klip };
   przyklad?: boolean;
 };
 
+// Teksty robocze: ułożone pod to, co widać na nagraniach. Do zastąpienia prawdziwymi historiami klientów.
 export const historie: Historia[] = [
   {
-    kto: "Właściciel firmy, 47 lat, Gdynia",
-    zCzym: "Sztywność w odcinku lędźwiowym po długich trasach autem. Po dwóch godzinach jazdy pierwsze kroki stawiał zgięty.",
-    coZrobilismy: "Cztery sesje w pięć tygodni: praca z tkankami bioder, pośladków i dolnych pleców oraz dwa krótkie nawyki na postoje w trasie.",
-    coSieZmienilo: "Wysiada z auta i po prostu idzie. Wrócił do porannych spacerów z psem, z których zrezygnował rok wcześniej.",
-    sesje: "4 sesje · 5 tygodni",
+    kto: "Senior ze sztywnymi barkami",
+    zCzym: "Ręce zatrzymywały się na wysokości barków. Sięgnięcie do górnej szafki czy założenie kurtki wymagało kombinowania.",
+    coZrobilismy: "Praca z obręczą barkową, klatką piersiową i górą pleców oraz dwa proste ruchy do powtarzania rano.",
+    coSieZmienilo: "Unosi obie ręce bokiem aż nad głowę - płynnie i bez pomagania sobie tułowiem.",
     wideo: {
-      przed: { opis: "uniesienie rąk nad głowę, widok z przodu - przed wizytą", src: "/video/przed-1.mp4", poster: "/video/przed-1.webp" },
-      po: { opis: "uniesienie rąk nad głowę, widok z przodu - po wizycie", src: "/video/po-1.mp4", poster: "/video/po-1.webp" },
+      przed: { opis: "uniesienie rąk bokiem nad głowę, widok z przodu - przed wizytą", src: "/video/przed-1.mp4", poster: "/video/przed-1.webp" },
+      po: { opis: "uniesienie rąk bokiem nad głowę, widok z przodu - po wizycie", src: "/video/po-1.mp4", poster: "/video/po-1.webp" },
     },
     przyklad: true,
   },
   {
-    kto: "Menedżerka, 38 lat, Rumia",
-    zCzym: "Sztywny kark i ucisk w głowie pod koniec dnia. Osiem godzin przy laptopie, wieczorem telefon.",
-    coZrobilismy: "Trzy sesje: kark, szyja, barki i okolica między łopatkami. Do tego jedna zmiana w ustawieniu monitora i ćwiczenie na 90 sekund.",
-    coSieZmienilo: "Obraca głowę przy cofaniu auta bez skręcania całego tułowia. Popołudniowy ucisk w głowie pojawia się wyraźnie rzadziej.",
-    sesje: "3 sesje · 4 tygodnie",
+    kto: "Klientka ze sztywnym, ostrożnym chodem",
+    zCzym: "Chodziła krótkim, niepewnym krokiem, ze sztywnymi biodrami i wzrokiem wbitym w podłogę.",
+    coZrobilismy: "Praca z biodrami, pośladkami i dolną częścią pleców, a potem nauka swobodniejszego kroku.",
+    coSieZmienilo: "Idzie pewniej i dłuższym krokiem, z uniesioną głową i luźno pracującymi rękami.",
     wideo: {
-      przed: { opis: "uniesienie rąk nad głowę, widok z przodu - przed wizytą", src: "/video/przed-2.mp4", poster: "/video/przed-2.webp" },
-      po: { opis: "uniesienie rąk nad głowę, widok z przodu - po wizycie", src: "/video/po-2.mp4", poster: "/video/po-2.webp" },
+      przed: { opis: "chód w stronę kamery - przed wizytą", src: "/video/przed-2.mp4", poster: "/video/przed-2.webp" },
+      po: { opis: "chód w stronę kamery - po wizycie", src: "/video/po-2.mp4", poster: "/video/po-2.webp" },
     },
     przyklad: true,
   },
   {
-    kto: "Trenujący trójbój, 29 lat, Reda",
-    zCzym: "Napięte barki i ograniczone uniesienie ręki. Wyciskanie nad głowę przestało być komfortowe.",
-    coZrobilismy: "Pięć sesji rozłożonych na cykl treningowy: obręcz barkowa, klatka piersiowa, przedramiona. Korekta rozgrzewki przed treningiem góry.",
-    coSieZmienilo: "Ręka idzie nad głowę bez kompensowania plecami. Wrócił do pełnych jednostek treningowych.",
-    sesje: "5 sesji · 8 tygodni",
+    kto: "Klient z zablokowanym skłonem",
+    zCzym: "W skłonie dłonie zatrzymywały się na wysokości kolan. Plecy i tył ud nie puszczały dalej.",
+    coZrobilismy: "Praca z dolną częścią pleców, pośladkami i tyłem nóg oraz krótkie rozciąganie na co dzień.",
+    coSieZmienilo: "Przy prostych kolanach sięga dłońmi do stóp.",
     wideo: {
-      przed: { opis: "uniesienie nogi w staniu - przed wizytą", src: "/video/przed-3.mp4", poster: "/video/przed-3.webp" },
-      po: { opis: "uniesienie nogi w staniu - po wizycie", src: "/video/po-3.mp4", poster: "/video/po-3.webp" },
+      przed: { opis: "skłon w przód, widok z boku - przed wizytą", src: "/video/przed-3.mp4", poster: "/video/przed-3.webp" },
+      po: { opis: "skłon w przód, widok z boku - po wizycie", src: "/video/po-3.mp4", poster: "/video/po-3.webp" },
+    },
+    przyklad: true,
+  },
+  {
+    kto: "Klientka z ograniczonym ruchem w biodrze",
+    zCzym: "Trudność z uniesieniem nogi w staniu. Kolano szło nisko, a tułów uciekał na bok, żeby pomóc.",
+    coZrobilismy: "Praca z tkankami bioder, pośladków i ud oraz proste ćwiczenie do powtarzania w domu.",
+    coSieZmienilo: "Noga idzie wyraźnie wyżej i swobodniej, bez przechylania całego ciała.",
+    wideo: {
+      przed: { opis: "uniesienie nogi w staniu - przed wizytą", src: "/video/przed-4.mp4", poster: "/video/przed-4.webp" },
+      po: { opis: "uniesienie nogi w staniu - po wizycie", src: "/video/po-4.mp4", poster: "/video/po-4.webp" },
     },
     przyklad: true,
   },

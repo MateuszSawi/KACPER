@@ -115,7 +115,7 @@ export function Certyfikaty() {
   return (
     <div className={styles.root} data-reveal>
       <div className={styles.head}>
-        <h3 className={styles.label}>Dyplomy i certyfikaty</h3>
+        <h3 className={styles.label}>Dyplomy i certyfikaty ({n})</h3>
         <p className={styles.hint}>Kliknij, aby powiększyć</p>
       </div>
 

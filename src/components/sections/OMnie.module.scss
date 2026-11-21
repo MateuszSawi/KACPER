@@ -15,12 +15,27 @@
   @include down(lg) {
     max-width: 26rem;
   }
+
+  // Małe zdjęcie wystaje poniżej portretu o 16% szerokości kolumny. Ten dolny zapas wlicza je
+  // do wysokości lewej kolumny, dzięki czemu prawa kolumna (certyfikaty na dole) kończy się równo z nim.
+  @include up(lg) {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    padding-bottom: 16%;
+
+    // Gdy prawa kolumna jest wyższa, portret wydłuża się (kadr dopasowuje się sam),
+    // żeby obie kolumny zawsze kończyły się na tej samej wysokości.
+    > :first-child {
+      flex: 1 0 auto;
+    }
+  }
 }
 
 .second {
   position: absolute;
   right: -8%;
-  bottom: -12%;
+  bottom: 0;
   width: 46%;
   box-shadow: 0 0 0 0.5rem var(--bg);
 
@@ -34,9 +49,10 @@
 }
 
 .text {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: var(--s-4);
+  min-width: 0;
 }
 
 .body {

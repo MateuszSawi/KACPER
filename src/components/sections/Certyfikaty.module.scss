@@ -1,13 +1,10 @@
-// Cały blok stoi pod dwiema kolumnami sekcji „O mnie”, na pełną szerokość.
+// Blok stoi w prawej kolumnie sekcji „O mnie”, pod kwalifikacjami. Na szerokim ekranie jest
+// dosunięty do dołu kolumny, więc miniatury kończą się równo ze zdjęciami po lewej.
 .root {
   min-width: 0;
-  margin-top: var(--block-gap);
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--line);
 
-  // małe zdjęcie w lewej kolumnie wystaje poniżej portretu - blok nie może na nie wjechać
   @include up(lg) {
-    margin-top: clamp(5rem, 9vw, 9rem);
+    margin-top: auto;
   }
 }
 
@@ -45,7 +42,7 @@
   }
 
   @include up(lg) {
-    --h: 7.5rem;
+    --h: 6.5rem;
   }
 
   // Brzeg, za którym są kolejne dokumenty: rozmycie + wygaszenie do koloru tła sekcji.

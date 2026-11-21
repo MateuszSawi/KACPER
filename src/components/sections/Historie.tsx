@@ -25,7 +25,7 @@ export function Historie() {
               <div className={styles.text}>
                 <p className={styles.meta} data-reveal>
                   <span>Historia 0{i + 1}</span>
-                  <span>{h.sesje}</span>
+                  {h.sesje ? <span>{h.sesje}</span> : null}
                 </p>
                 <h3 className="h3" data-reveal>
                   {h.kto}

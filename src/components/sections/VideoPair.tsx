@@ -109,8 +109,10 @@ export function VideoPair({ przed, po, etykieta }: { przed: Klip; po: Klip; etyk
           </p>
         </div>
       )}
-      {/* nagrania mają podpis „Przed / Po” w obrazie - etykieta tylko na placeholderze */}
-      {!klip.src && <span className={styles.tag}>{tag}</span>}
+      {/* Plakietka w rogu każdego filmu. Opis filmu dla czytników ekranu ma już „Przed” / „Po”. */}
+      <span className={styles.tag} aria-hidden="true">
+        {tag}
+      </span>
     </div>
   );
 

@@ -59,10 +59,10 @@ export function OMnie() {
                 </ul>
               </div>
             </div>
+
+            <Certyfikaty />
           </div>
         </div>
-
-        <Certyfikaty />
       </div>
     </section>
   );

@@ -172,3 +172,17 @@
   font-size: 0.9375rem;
   color: var(--muted);
 }
+
+// Przycisk wyróżnionego pakietu: po najechaniu wypełnia się ciemną zielenią, jak w pozostałych kartach
+// (domyślne jasne wypełnienie zlewałoby się z jasnym tłem sekcji).
+.featured .cta {
+  transition: color 0.4s var(--ease);
+
+  &::before {
+    background: var(--c-deep);
+  }
+
+  @include hover {
+    color: var(--c-paper);
+  }
+}

@@ -40,6 +40,12 @@
   color: var(--muted);
 }
 
+// przycisk rezerwacji w ciemnym pasie nad wpisem
+.topCta {
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
 .articleTitle {
   max-width: 20em;
   font-size: fluid(32px, 60px);
@@ -183,4 +189,18 @@
 
 .ctaText {
   font-size: fluid(22px, 30px);
+}
+
+// Przycisk rezerwacji pod wpisem stoi na jasnym tle: po najechaniu wypełnia się ciemną zielenią
+// (domyślne jasne wypełnienie byłoby tu niewidoczne).
+.cta :global(.btn) {
+  transition: color 0.4s var(--ease);
+
+  &::before {
+    background: var(--c-deep);
+  }
+
+  @include hover {
+    color: var(--c-paper);
+  }
 }

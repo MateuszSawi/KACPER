@@ -25,7 +25,9 @@
     top: calc(var(--header-h) + 2rem);
   }
 
+  // na telefonie i tablecie najpierw kroki, zdjęcie pod nimi
   @include down(lg) {
+    order: 1;
     max-width: 28rem;
   }
 }

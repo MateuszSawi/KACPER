@@ -80,6 +80,7 @@ export default async function PoradnikPage({ params }: PageProps<"/poradniki/[sl
           </p>
           <h1 className={`display ${styles.articleTitle}`}>{p.title}</h1>
           {p.description ? <p className="lead">{p.description}</p> : null}
+          <BookLink section="poradnik-gora" detail={p.slug} className={styles.topCta} />
         </div>
       </header>
 

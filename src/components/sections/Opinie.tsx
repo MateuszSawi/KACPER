@@ -39,13 +39,13 @@ export function Opinie() {
               data-track="wszystkie-opinie"
               data-section="opinie"
             >
-              <span>Zobacz wszystkie opinie</span>
+              <span>Zobacz wszystkie opinie w Google</span>
               <Arrow />
               <span className="srOnly"> (otwiera się w nowej karcie)</span>
             </a>
           ) : (
             <button type="button" className="btn btn--ghost">
-              <span>Zobacz wszystkie opinie</span>
+              <span>Zobacz wszystkie opinie w Google</span>
               <Arrow />
             </button>
           )}
