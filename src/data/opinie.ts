@@ -32,67 +32,77 @@ export const opisOpinii = "Opinie z Booksy i Google";
 
 export const opinie: Opinia[] = [
   {
-    imie: "Arek",
+    imie: "Jakub",
     tresc:
-      "Wszystko wspaniale, jak za każdym razem. Piękny, czysty gabinet i ręce pana Kacpra, które leczą z zaangażowaniem i cudownymi skutkami, bez bólu. Profesjonalizm i wiedza pana Kacpra przewyższają wszelkie granice i oczekiwania. Do następnego razu. Polecam.",
-  },
-  {
-    // imię do uzupełnienia
-    tresc:
-      "Bardzo polecam! Pełen profesjonalizm i indywidualne podejście. Pan Kacper ma dużą wiedzę i potrafi spojrzeć na problem szerzej.",
-  },
-  {
-    imie: "Anna",
-    tresc:
-      "Ogromna wiedza na temat powiązań między różnymi punktami na ciele. Pełne wsparcie, jeśli chodzi o profilaktykę i plan działania na kolejne wizyty i pracę nad ciałem pomiędzy nimi.",
-  },
-  {
-    imie: "Anna",
-    tresc: "Naprawdę czuję dużą różnicę po masażu, ból znacznie ustąpił i mogę normalnie funkcjonować.",
-  },
-  {
-    imie: "Anna",
-    tresc:
-      "Profesjonalnie, skutecznie i w świetnej atmosferze - już po pierwszej wizycie duża ulga. Szczerze polecam.",
-  },
-  {
-    imie: "Zofia",
-    tresc:
-      "Pan Kacper to „cudotwórca”. Najlepszy terapeuta. Córka od pół roku miała bóle w okolicach stawu skokowego. Wizyty u lekarzy, leki, RTG, rezonans, orteza i nic - ból coraz większy i częstszy, że ciężko było chodzić, nie mówiąc już o uprawianiu sportu. U pana Kacpra Łapińskiego wystarczyła jedna wizyta i ból praktycznie minął...",
+      "Korzystam z usług Kacpra już od jakiegoś czasu. Wcześniej miałem do czynienia z innymi osobami z jego branży. Zmagałem się z bólem pleców (prawa łopatka). Podczas wizyty Kacper sprawdził mi całe ciało i już po pierwszym spotkaniu poczułem dużą różnicę. Dużo siedzę i wiem, że to niekorzystnie wpływa na mój kręgosłup i spięcia w nogach (również od biegania), dlatego spotykam się z Kacprem regularnie...",
     calosc:
-      "Pan Kacper to „cudotwórca”. Najlepszy terapeuta. Córka od pół roku miała bóle w okolicach stawu skokowego. Wizyty u lekarzy, leki, RTG, rezonans, orteza i nic - ból coraz większy i częstszy, że ciężko było chodzić, nie mówiąc już o uprawianiu sportu. U pana Kacpra Łapińskiego wystarczyła jedna wizyta i ból praktycznie minął - niewiarygodne. Córka może bez problemu wrócić do treningów. Gorąco polecam. Aż trudno uwierzyć, że jeden specjalista może w tak krótkim czasie pomóc, a lekarze przez pół roku tylko zlecać kolejne badania.",
+      "Korzystam z usług Kacpra już od jakiegoś czasu. Wcześniej miałem do czynienia z innymi osobami z jego branży. Zmagałem się z bólem pleców (prawa łopatka). Podczas wizyty Kacper sprawdził mi całe ciało i już po pierwszym spotkaniu poczułem dużą różnicę. Dużo siedzę i wiem, że to niekorzystnie wpływa na mój kręgosłup i spięcia w nogach (również od biegania), dlatego spotykam się z Kacprem regularnie. Najbardziej zależało mi na skuteczności, bo to jedyna miara, jaką się kierowałem w wyborze tego specjalisty. Osobiście polecam Kacpra Łapińskiego jako skutecznego specjalistę w swoim fachu.",
   },
   {
-    imie: "Michał",
+    imie: "Agnieszka",
     tresc:
-      "Bardzo profesjonalny i wysoki poziom usług! Aku, rozmasowanie i dobre rady (m.in. ćwiczenia) przywróciły moje plecy do użytku po awarii. Gorąco polecam!",
-  },
-  {
-    imie: "Łukasz",
-    tresc: "Kacper to profesjonalista w swoim zawodzie. Super podejście i ogrom wiedzy. Polecam każdemu.",
-  },
-  {
-    imie: "Kuba",
-    tresc:
-      "Trafiłem do Kacpra z polecenia, więc moja wizyta nie była przypadkowa. Od samego początku wykazał się profesjonalnym podejściem do mojego problemu, przeprowadzając merytoryczny wywiad odnośnie przebytych kontuzji, a potem masując odpowiednie partie. Już po pierwszym spotkaniu czuję się lepiej...",
+      "Powodem mojego zgłoszenia się do p. Kacpra była silna rwa kulszowa, a ponadto RZS - czyli ciągłe bóle stawów. Najbardziej dokuczliwy był ból stawu biodrowego - w tej samej okolicy co rwa. Muszę się tu przyznać, że moje nastawienie do fizjoterapii było negatywne - te próby, które wcześniej podjęłam, zakończyły się tylko chwilowym zmniejszeniem bólu, a po kilku dniach wszystkie dolegliwości wracały. Natomiast już pierwsza wizyta u p. Kacpra przyniosła natychmiastowy efekt - rwa kulszowa wyciszyła się zupełnie...",
     calosc:
-      "Trafiłem do Kacpra z polecenia, więc moja wizyta nie była przypadkowa. Od samego początku wykazał się profesjonalnym podejściem do mojego problemu, przeprowadzając merytoryczny wywiad odnośnie przebytych kontuzji, a potem masując odpowiednie partie. Już po pierwszym spotkaniu czuję się lepiej i wiem, jak walczyć z moją dolegliwością. Serdecznie polecam.",
+      "Powodem mojego zgłoszenia się do p. Kacpra była silna rwa kulszowa, a ponadto RZS - czyli ciągłe bóle stawów. Najbardziej dokuczliwy był ból stawu biodrowego - w tej samej okolicy co rwa. Muszę się tu przyznać, że moje nastawienie do fizjoterapii było negatywne - te próby, które wcześniej podjęłam, zakończyły się tylko chwilowym zmniejszeniem bólu, a po kilku dniach wszystkie dolegliwości wracały. Natomiast już pierwsza wizyta u p. Kacpra przyniosła natychmiastowy efekt - rwa kulszowa wyciszyła się zupełnie. Pozostał tylko ból stawu biodrowego, nad którym p. Kacper pracuje, doradzając mi także różne ćwiczenia, które staram się wykonywać. Bardzo pomocne są też przekazywane mi podczas zabiegu wiadomości dotyczące działania mięśni, stawów itp. Jestem wdzięczna za profesjonalną pomoc p. Kacpra.",
   },
   {
-    imie: "Kasia",
+    imie: "Alicja",
     tresc:
-      "Kacper to bardzo profesjonalny terapeuta, przekazał mi podczas wizyty dużo wiedzy i ulżył w bólu. Pokazał metody pracy z ciałem, no i pouciskał tam, gdzie trzeba. Polecam serdecznie! Czuję się świetnie, dziękuję!",
-  },
-  {
-    imie: "Liwia",
-    tresc:
-      "Przyszłam do Kacpra z naprawdę sporą ilością problemów bólowych. Od kręgosłupa, przez szyję i żuchwę, po głowę. Mogę go opisać jednym słowem: cudotwórca. Wszystko dokładnie wyjaśnia, podchodzi całościowo do problemu i znajduje przyczynę. Za mną 3 wizyty, znacznie mniej bólu, już po pierwszej wizycie poczułam sporą różnicę...",
+      "Do p. Kacpra trafiłam pod koniec kwietnia z bólem kręgosłupa lędźwiowego, skoliozą, ograniczoną ruchomością barków i głowy. Po kilku wizytach jestem jak nowo narodzona, ustąpiły bóle w klatce piersiowej, co ułatwia mi oddech i chodzenie bez częstego odpoczynku. Zakres ruchu barków mocno poszerzony, skręty głowy bez bólu. Kolana i odcinek lędźwiowy również wracają do przyzwoitego stanu...",
     calosc:
-      "Przyszłam do Kacpra z naprawdę sporą ilością problemów bólowych. Od kręgosłupa, przez szyję i żuchwę, po głowę. Mogę go opisać jednym słowem: cudotwórca. Wszystko dokładnie wyjaśnia, podchodzi całościowo do problemu i znajduje przyczynę. Za mną 3 wizyty, znacznie mniej bólu, już po pierwszej wizycie poczułam sporą różnicę. Podsumowując: bardzo polecam, Kacper pomoże z naprawdę wszystkim!",
+      "Do p. Kacpra trafiłam pod koniec kwietnia z bólem kręgosłupa lędźwiowego, skoliozą, ograniczoną ruchomością barków i głowy. Po kilku wizytach jestem jak nowo narodzona, ustąpiły bóle w klatce piersiowej, co ułatwia mi oddech i chodzenie bez częstego odpoczynku. Zakres ruchu barków mocno poszerzony, skręty głowy bez bólu. Kolana i odcinek lędźwiowy również wracają do przyzwoitego stanu. Warty podkreślenia jest fakt, że p. Kacper jest bardzo profesjonalny, szczegółowo odpowiada na wszelkie pytania, opisuje, na czym polega zabieg, tak że pacjent czuje się komfortowo. Gorąco polecam!",
   },
   {
-    imie: "Damian",
+    imie: "Mateusz",
     tresc:
-      "Zgłosiłem się do pana Kacpra z bólem kolana oraz pleców w odcinku lędźwiowym. Ból powodował spory dyskomfort i ograniczenie w ruchomości. Był już na tyle dotkliwy, że zdecydowałem się na pomoc u naturoterapeuty. Polecam wszystkim pana Kacpra, zna się na swojej pracy. Miła i uprzejma osoba, wie, gdzie wbić „szpilę”.",
+      "Przed wizytą u Kacpra miałem problem ze swobodnym poruszaniem się, co było skutkiem przeciążenia po intensywnych treningach. Po pierwszej wizycie odczułem wyraźną poprawę, niebo a ziemia, a po dwóch następnych kontuzje pozostały ledwie wspomnieniem. Największym pozytywnym zaskoczeniem było przyjęcie mnie tego samego dnia, po wizycie u ortopedy, w sobotę, za co jestem niesamowicie wdzięczny, wizje oczekiwania kilku dni były w mojej sytuacji ponure. Odpowiednia osoba na odpowiednim miejscu.",
+  },
+  {
+    imie: "Alicja",
+    tresc:
+      "Na wizytę u Kacpra przyszłam z kłującym bólem ramienia, który pojawiał się przy ruchu, a czasem nawet w spoczynku - do tego stopnia, że bywały noce, gdy nie mogłam spać. Wcześniej byłam u kilku fizjoterapeutów, którzy coś doradzali i tłumaczyli, ale nikt nie znalazł przyczyny problemu. Kacper jako jedyny spojrzał na wszystko całościowo, biorąc pod uwagę mój styl życia i rodzaj treningów, jaki wykonuję. Bardzo spodobał mi się dokładny wywiad oraz to, że ćwiczenia do domu robiliśmy wspólnie już na wizycie, dzięki temu wszystko było jasne od razu...",
+    calosc:
+      "Na wizytę u Kacpra przyszłam z kłującym bólem ramienia, który pojawiał się przy ruchu, a czasem nawet w spoczynku - do tego stopnia, że bywały noce, gdy nie mogłam spać. Wcześniej byłam u kilku fizjoterapeutów, którzy coś doradzali i tłumaczyli, ale nikt nie znalazł przyczyny problemu. Kacper jako jedyny spojrzał na wszystko całościowo, biorąc pod uwagę mój styl życia i rodzaj treningów, jaki wykonuję. Bardzo spodobał mi się dokładny wywiad oraz to, że ćwiczenia do domu robiliśmy wspólnie już na wizycie, dzięki temu wszystko było jasne od razu. Po wizycie od razu poczułam ulgę w bólu i dostałam konkretne wskazówki, co dalej robić samodzielnie. Jestem już tydzień po pierwszej wizycie i zdecydowanie widzę poprawę. Polecam wszystkim, którzy mierzą się z bólem i tracą nadzieję na jakąkolwiek poprawę, warto dać szansę Kacprowi.",
+  },
+  {
+    imie: "Szymon",
+    tresc:
+      "Zgłosiłem się do Kacpra z kilkuletnim bólem pleców w odcinku krzyżowo-lędźwiowym i barku. Myślałem, że albo pomoże, albo będzie to zdzieranie kasy, bylebym tylko wracał na każdą kolejną wizytę. Kacper po oględzinach na wstępie ustalił, że wyeliminowanie bólu powinno zająć 6-7 wizyt. Podczas spotkań dokładnie opisywał zależności między danymi partiami mięśni i błędami w posturze, jakie robiłem, pokazywał ćwiczenia i rozprężał mięśnie. Już po pierwszej wizycie byłem w stanie podnieść się z łóżka, nie czując bólu...",
+    calosc:
+      "Zgłosiłem się do Kacpra z kilkuletnim bólem pleców w odcinku krzyżowo-lędźwiowym i barku. Myślałem, że albo pomoże, albo będzie to zdzieranie kasy, bylebym tylko wracał na każdą kolejną wizytę. Kacper po oględzinach na wstępie ustalił, że wyeliminowanie bólu powinno zająć 6-7 wizyt. Podczas spotkań dokładnie opisywał zależności między danymi partiami mięśni i błędami w posturze, jakie robiłem, pokazywał ćwiczenia i rozprężał mięśnie. Już po pierwszej wizycie byłem w stanie podnieść się z łóżka, nie czując bólu. Cały cykl do momentu, w którym dzięki niemu i ćwiczeniom nie czuję już bólu, trwał 4 wizyty. Facet wie, co robi, i szczerze mogę go polecić każdemu.",
+  },
+  {
+    imie: "Paweł",
+    tresc:
+      "Trafiłem do Kacpra w bardzo trudnej sytuacji. Byłem po dwóch zabiegach operacyjnych, z powodu ciężkiej choroby. Nie mogłem się ruszać, wstawać z łóżka, chodzić. Leki przeciwbólowe kompletnie nie pomagały. Kacper zebrał dokładny, szczegółowy wywiad, dotyczący choroby, objawów i samopoczucia. Nie spieszył się. Bardzo szybko zbudował we mnie zaufanie, dokładnie omówił ze mną planowane postępowanie...",
+    calosc:
+      "Trafiłem do Kacpra w bardzo trudnej sytuacji. Byłem po dwóch zabiegach operacyjnych, z powodu ciężkiej choroby. Nie mogłem się ruszać, wstawać z łóżka, chodzić. Leki przeciwbólowe kompletnie nie pomagały. Kacper zebrał dokładny, szczegółowy wywiad, dotyczący choroby, objawów i samopoczucia. Nie spieszył się. Bardzo szybko zbudował we mnie zaufanie, dokładnie omówił ze mną planowane postępowanie. Ma ogromną wiedzę, dotyczącą fizjologii i anatomii człowieka oraz postępowania w stanach chorobowych. Traktuje chorego niezwykle holistycznie. Prowadzone zabiegi szybko zaczęły dawać niesamowite rezultaty. Stanąłem na nogi, zacząłem chodzić. Każdy dzień ćwiczeń i zabiegów poprawia moje funkcjonowanie. Nie wyobrażam sobie, jak mógłbym funkcjonować, gdyby nie terapia prowadzona przez Kacpra. Gorąco polecam!",
+  },
+  {
+    imie: "Ania",
+    tresc:
+      "Miałam problemy z rwą kulszową i ból promieniujący do prawej nogi, a dzięki terapii u pana Kacpra funkcjonuję bez bólu. Każda wizyta była prowadzona spokojnie, dokładnie i z wyjaśnieniem. Pełen profesjonalizm. Polecam.",
+  },
+  {
+    imie: "Nikita",
+    tresc:
+      "Przyszedłem do Kacpra z dolegliwościami wynikającymi z siedzącej pracy - napięcia mięśniowe w karku i plecach, ogólne zmęczenie. Już po kilku wizytach poczułem dużą poprawę. Miałem też problemy z nogami, które Kacper skutecznie zniwelował. Dodatkowo zawsze poleca praktyczne ćwiczenia oraz gadżety pomagające rozluźnić napięcie mięśniowe - i to naprawdę działa. Profesjonalne podejście, spokojna atmosfera i realna pomoc. Zdecydowanie polecam!",
+  },
+  {
+    imie: "Sergiusz",
+    tresc:
+      "Miałem duży problem z rwą kulszową, strasznie ciągnęła mnie prawa noga i ledwo chodziłem, bardzo bolały mnie plecy, przez co nie mogłem też spać w nocy. Dzięki współpracy z Kacprem już po 3 wizycie była znacząca poprawa, a po 3 miesiącach ból mi już nie doskwiera, mam pełną sprawność prawej nogi i w końcu mogę normalnie funkcjonować. Bardzo polecam.",
+  },
+  {
+    imie: "Szymon",
+    tresc:
+      "Polecam Kacpra z pełną odpowiedzialnością. Borykałem się z problemem pleców prawie rok czasu. Po jednej wizycie u Kacpra problem ustał i zacząłem normalnie funkcjonować. Potem pojawił się ból barku i też sytuacja była podobna, tyle że wizyt było dwie. W końcu zacząłem normalnie żyć. Kacper zalecił zestaw ćwiczeń, do których zacząłem się stosować. Naprawdę polecam tego gościa.",
+  },
+  {
+    imie: "Dagmara",
+    tresc:
+      "Serdeczne podziękowania dla pana Kacpra za wyjątkową opiekę rehabilitacyjną, jaką otrzymałam od samego początku współpracy - jeszcze przed operacją. Już na pierwszym spotkaniu wszystko zostało mi dokładnie i przystępnie wyjaśnione, co pozwoliło mi lepiej zrozumieć czekający mnie proces leczenia i przygotować się do zabiegu zarówno fizycznie, jak i psychicznie...",
+    calosc:
+      "Serdeczne podziękowania dla pana Kacpra za wyjątkową opiekę rehabilitacyjną, jaką otrzymałam od samego początku współpracy - jeszcze przed operacją. Już na pierwszym spotkaniu wszystko zostało mi dokładnie i przystępnie wyjaśnione, co pozwoliło mi lepiej zrozumieć czekający mnie proces leczenia i przygotować się do zabiegu zarówno fizycznie, jak i psychicznie. Rehabilitacja rozpoczęła się intensywnie i profesjonalnie zaraz po operacji (rekonstrukcja stawu kolanowego, 26.05), a cały plan był dostosowany do moich indywidualnych możliwości i potrzeb. Na każdym etapie czułam się zaopiekowana, a wykonywane ćwiczenia były oparte na rzetelnej wiedzy i doświadczeniu. Merytoryczny poziom pracy rehabilitanta, jego zaangażowanie oraz sposób prowadzenia terapii znacząco przyczyniły się do mojego szybkiego powrotu do sprawności - dziś, zaledwie kilka tygodni po zabiegu, chodzę już bez kul. Z pełnym przekonaniem polecam pana Kacpra - profesjonalizm i skuteczność. Nie zatrzymujemy się i pracujemy dalej.",
   },
 ];

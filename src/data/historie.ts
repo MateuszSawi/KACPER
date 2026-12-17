@@ -29,10 +29,10 @@ export type Historia = {
 // Teksty robocze: ułożone pod to, co widać na nagraniach. Do zastąpienia prawdziwymi historiami klientów.
 export const historie: Historia[] = [
   {
-    kto: "Senior ze sztywnymi barkami",
-    zCzym: "Ręce zatrzymywały się na wysokości barków. Sięgnięcie do górnej szafki czy założenie kurtki wymagało kombinowania.",
-    coZrobilismy: "Praca z obręczą barkową, klatką piersiową i górą pleców oraz dwa proste ruchy do powtarzania rano.",
-    coSieZmienilo: "Unosi obie ręce bokiem aż nad głowę - płynnie i bez pomagania sobie tułowiem.",
+    kto: "Klient z bólem barku",
+    zCzym: "Silny ból przy podnoszeniu ręki, utrzymujący się od 6 miesięcy. Sięgnięcie do górnej szafki czy założenie kurtki wymagało kombinowania.",
+    coZrobilismy: "Praca z obręczą barkową, klatką piersiową i górą pleców oraz dwa proste ćwiczenia.",
+    coSieZmienilo: "Ból zniesiony do zera, klient unosi obie ręce bokiem aż nad głowę - płynnie i bez pomagania sobie tułowiem.",
     wideo: {
       przed: { opis: "uniesienie rąk bokiem nad głowę, widok z przodu - przed wizytą", src: "/video/przed-1.mp4", poster: "/video/przed-1.webp" },
       po: { opis: "uniesienie rąk bokiem nad głowę, widok z przodu - po wizycie", src: "/video/po-1.mp4", poster: "/video/po-1.webp" },
@@ -40,10 +40,10 @@ export const historie: Historia[] = [
     przyklad: true,
   },
   {
-    kto: "Klientka ze sztywnym, ostrożnym chodem",
-    zCzym: "Chodziła krótkim, niepewnym krokiem, ze sztywnymi biodrami i wzrokiem wbitym w podłogę.",
-    coZrobilismy: "Praca z biodrami, pośladkami i dolną częścią pleców, a potem nauka swobodniejszego kroku.",
-    coSieZmienilo: "Idzie pewniej i dłuższym krokiem, z uniesioną głową i luźno pracującymi rękami.",
+    kto: "Klientka z rwą kulszową",
+    zCzym: "Klientka chodziła krótkim, niepewnym krokiem, z bólem w stanie ostrym i wzrokiem wbitym w podłogę.",
+    coZrobilismy: "Praca z biodrami, pośladkami i dolną częścią pleców, a potem plan działania do domu, żeby problem się nie powielił.",
+    coSieZmienilo: "Zmniejszony ból oraz pewniejszy i dłuższy krok, z uniesioną głową i luźno pracującymi rękami.",
     wideo: {
       przed: { opis: "chód w stronę kamery - przed wizytą", src: "/video/przed-2.mp4", poster: "/video/przed-2.webp" },
       po: { opis: "chód w stronę kamery - po wizycie", src: "/video/po-2.mp4", poster: "/video/po-2.webp" },
@@ -51,10 +51,10 @@ export const historie: Historia[] = [
     przyklad: true,
   },
   {
-    kto: "Klient z zablokowanym skłonem",
-    zCzym: "W skłonie dłonie zatrzymywały się na wysokości kolan. Plecy i tył ud nie puszczały dalej.",
-    coZrobilismy: "Praca z dolną częścią pleców, pośladkami i tyłem nóg oraz krótkie rozciąganie na co dzień.",
-    coSieZmienilo: "Przy prostych kolanach sięga dłońmi do stóp.",
+    kto: "Klient z ostrym bólem pleców",
+    zCzym: "Ostry ból pleców promieniujący do nogi całkowicie wykluczył go z życia na 2 dni. W skłonie dłonie zatrzymywały się na wysokości kolan, a plecy i tył ud nie puszczały dalej.",
+    coZrobilismy: "Praca z dolną częścią pleców, miednicą i tyłem nóg oraz indywidualne zalecenia - edukacja i wsparcie procesu w domu.",
+    coSieZmienilo: "Pełny zakres ruchu, swoboda w codziennym funkcjonowaniu i ulga, dzięki której ostry ból stał się tylko wspomnieniem.",
     wideo: {
       przed: { opis: "skłon w przód, widok z boku - przed wizytą", src: "/video/przed-3.mp4", poster: "/video/przed-3.webp" },
       po: { opis: "skłon w przód, widok z boku - po wizycie", src: "/video/po-3.mp4", poster: "/video/po-3.webp" },
@@ -63,7 +63,7 @@ export const historie: Historia[] = [
   },
   {
     kto: "Klientka z ograniczonym ruchem w biodrze",
-    zCzym: "Trudność z uniesieniem nogi w staniu. Kolano szło nisko, a tułów uciekał na bok, żeby pomóc.",
+    zCzym: "Ból i trudność z uniesieniem nogi w staniu. Kolano szło nisko, a tułów uciekał na bok.",
     coZrobilismy: "Praca z tkankami bioder, pośladków i ud oraz proste ćwiczenie do powtarzania w domu.",
     coSieZmienilo: "Noga idzie wyraźnie wyżej i swobodniej, bez przechylania całego ciała.",
     wideo: {

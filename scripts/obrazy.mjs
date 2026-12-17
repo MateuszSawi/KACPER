@@ -18,6 +18,7 @@ const zrodla = {
   "dlaczego-2": "images/1.jpg",
   "dlaczego-3": "images/18.jpg",
   final: "images/5.jpg",
+  voucher: "Voucher/voucher.jpg", // obraz z voucher-zrodla/Voucher.pdf
 };
 
 const SZEROKOSCI = { hero: [640, 1024, 1600, 2400], final: [640, 1024, 1600, 2400] };

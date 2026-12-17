@@ -1,5 +1,6 @@
 import { Arrow } from "@/components/ui/BookLink";
-import { mailHref, site, telHref } from "@/data/site";
+import { Img } from "@/components/ui/Img";
+import { mailHref, telHref } from "@/data/site";
 import styles from "./Voucher.module.scss";
 
 export function Voucher() {
@@ -28,23 +29,15 @@ export function Voucher() {
           </div>
         </div>
 
-        {/* karta vouchera - czysty CSS, bez zdjęcia */}
-        <div className={styles.scene} aria-hidden="true" data-reveal>
-          <div className={styles.cardBack} />
+        {/* prawdziwy voucher z gabinetu - obraz z public/images/Voucher */}
+        <div className={styles.scene} data-reveal>
+          <div className={styles.cardBack} aria-hidden="true" />
           <div className={styles.card}>
-            <span className={styles.cardTop}>
-              <span>Voucher</span>
-              <span>Nº 001</span>
-            </span>
-            <span className={styles.cardTitle}>
-              Prezent dla
-              <br />
-              Twojego ciała.
-            </span>
-            <span className={styles.cardBottom}>
-              <span>{site.nazwaKrotka}</span>
-              <span>Rumia</span>
-            </span>
+            <Img
+              slug="voucher"
+              alt="Voucher podarunkowy do Gabinetu Terapii Manualnej Kacpra Łapińskiego: 1 wizyta, z miejscem na datę ważności"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+            />
           </div>
         </div>
       </div>

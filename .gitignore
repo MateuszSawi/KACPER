@@ -49,3 +49,6 @@ next-env.d.ts
 
 # surowe zdjecia dyplomow (PESEL, data urodzenia) - zrodla dla npm run certyfikaty, tylko lokalnie
 /certyfikaty-zrodla/
+
+# oryginal vouchera (pusty, bez daty) - zrodlo obrazu public/images/Voucher/voucher.jpg, tylko lokalnie
+/voucher-zrodla/

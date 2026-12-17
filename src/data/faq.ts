@@ -22,19 +22,14 @@ export const faq: Pytanie[] = [
       "Przełóż wizytę przy gorączce, infekcji, świeżym urazie, stanach zapalnych skóry w miejscu pracy, zakrzepicy lub w trakcie terapii onkologicznej bez zgody lekarza prowadzącego. Jeśli masz wątpliwości - zadzwoń przed rezerwacją, ustalimy to w dwie minuty.",
   },
   {
-    pytanie: "Czy jesteś fizjoterapeutą?",
-    odpowiedz:
-      "Nie. Jestem terapeutą manualnym - pracuję z napięciem tkanek miękkich. Nie stawiam diagnoz i nie zastępuję lekarza ani fizjoterapeuty. Jeśli zobaczę, że Twój problem wymaga specjalisty, powiem Ci to od razu.",
-  },
-  {
     pytanie: "Jak się ubrać i co zabrać?",
     odpowiedz:
-      "Wystarczy wygodna bielizna; dla osób pracujących nad nogami i biodrami dobrze sprawdzają się krótkie spodenki. Ręczniki i wszystko, czego potrzeba, są na miejscu. Jeśli masz dokumentację od lekarza związaną z problemem - weź ją ze sobą.",
+      "Wystarczy wygodna bielizna - dla osób pracujących nad nogami i biodrami dobrze sprawdzają się krótkie spodenki. Jeśli masz dokumentację od lekarza związaną z problemem - weź ją ze sobą.",
   },
   {
     pytanie: "Jak mogę zapłacić?",
     odpowiedz:
-      "[UZUPEŁNIJ: formy płatności - np. karta, BLIK, gotówka]. Na życzenie wystawiam fakturę.",
+      "Formy płatności - BLIK, gotówka.",
   },
   {
     pytanie: "Co, jeśli muszę odwołać termin?",
