@@ -1,34 +1,36 @@
 /**
- * OPINIE KLIENTÓW - prawdziwe, z Booksy, każda z oceną 5 gwiazdek.
+ * OPINIE KLIENTÓW - prawdziwe, z Booksy i Google, każda z oceną 5 gwiazdek.
  *
  * Zasady (decyzja właściciela):
  * - treść zostaje taka, jak napisał klient - niczego nie wycinamy ani nie dopisujemy
  * - poprawiamy wyłącznie zapis: interpunkcję, wielkość liter, literówki; bez emotikonów
- * - najdłuższe opinie są ucięte na końcu znakiem „...”, żeby strona księgi nie była przeładowana;
- *   pełny tekst zostaje w polu `calosc`
+ * - na karcie widać kilka pierwszych linii opinii, przycisk „Więcej” rozwija cały tekst;
+ *   przy najdłuższych opiniach cały tekst jest w polu `calosc`, a `tresc` to wersja skrócona („...”)
  * - wpis z `przyklad: true` byłby treścią roboczą: dostaje etykietę „Przykład”
  *   i wyłącza indeksowanie całej strony (patrz README)
  *
- * Kolejność na liście = kolejność stron w księdze gości (sekcja Opinie).
+ * Kolejność na liście = kolejność kart w sekcji Opinie (pierwsze 6 widać od razu, na telefonie 3).
  */
 
 export type Opinia = {
   tresc: string;
-  /** Pełna treść opinii, jeśli `tresc` jest skrócona (kończy się „...”) - na razie nigdzie niewyświetlana */
+  /** Pełna treść opinii, jeśli `tresc` jest skrócona (kończy się „...”) - to ona trafia na kartę */
   calosc?: string;
   /** Imię klienta - puste, jeśli nieznane */
   imie?: string;
+  /** Skąd jest opinia - na karcie pojawia się wtedy znak Google albo Booksy. Puste = bez znaku. */
+  zrodlo?: "google" | "booksy";
   przyklad?: boolean;
 };
 
-/** Skąd pochodzą opinie - podpis pod opinią, gdy nie znamy imienia klienta */
-export const zrodloOpinii = "Opinia z Booksy";
+/** Nazwy serwisów, z których pochodzą opinie */
+export const nazwyZrodel = { google: "Google", booksy: "Booksy" } as const;
 
 /** Opis pięciu gwiazdek obok imienia - czytany przez czytniki ekranu zamiast ikon */
 export const ocenaOpinii = "Ocena: 5 na 5 gwiazdek";
 
-/** Źródło opinii - w nagłówku sekcji, obok gwiazdek */
-export const opisOpinii = "Opinie z Booksy i Google";
+/** Podpis pod średnią oceną w sekcji Opinie */
+export const opisOpinii = "Średnia ocena klientów w Google i Booksy";
 
 export const opinie: Opinia[] = [
   {
@@ -79,11 +81,6 @@ export const opinie: Opinia[] = [
       "Trafiłem do Kacpra w bardzo trudnej sytuacji. Byłem po dwóch zabiegach operacyjnych, z powodu ciężkiej choroby. Nie mogłem się ruszać, wstawać z łóżka, chodzić. Leki przeciwbólowe kompletnie nie pomagały. Kacper zebrał dokładny, szczegółowy wywiad, dotyczący choroby, objawów i samopoczucia. Nie spieszył się. Bardzo szybko zbudował we mnie zaufanie, dokładnie omówił ze mną planowane postępowanie. Ma ogromną wiedzę, dotyczącą fizjologii i anatomii człowieka oraz postępowania w stanach chorobowych. Traktuje chorego niezwykle holistycznie. Prowadzone zabiegi szybko zaczęły dawać niesamowite rezultaty. Stanąłem na nogi, zacząłem chodzić. Każdy dzień ćwiczeń i zabiegów poprawia moje funkcjonowanie. Nie wyobrażam sobie, jak mógłbym funkcjonować, gdyby nie terapia prowadzona przez Kacpra. Gorąco polecam!",
   },
   {
-    imie: "Ania",
-    tresc:
-      "Miałam problemy z rwą kulszową i ból promieniujący do prawej nogi, a dzięki terapii u pana Kacpra funkcjonuję bez bólu. Każda wizyta była prowadzona spokojnie, dokładnie i z wyjaśnieniem. Pełen profesjonalizm. Polecam.",
-  },
-  {
     imie: "Nikita",
     tresc:
       "Przyszedłem do Kacpra z dolegliwościami wynikającymi z siedzącej pracy - napięcia mięśniowe w karku i plecach, ogólne zmęczenie. Już po kilku wizytach poczułem dużą poprawę. Miałem też problemy z nogami, które Kacper skutecznie zniwelował. Dodatkowo zawsze poleca praktyczne ćwiczenia oraz gadżety pomagające rozluźnić napięcie mięśniowe - i to naprawdę działa. Profesjonalne podejście, spokojna atmosfera i realna pomoc. Zdecydowanie polecam!",
@@ -104,5 +101,10 @@ export const opinie: Opinia[] = [
       "Serdeczne podziękowania dla pana Kacpra za wyjątkową opiekę rehabilitacyjną, jaką otrzymałam od samego początku współpracy - jeszcze przed operacją. Już na pierwszym spotkaniu wszystko zostało mi dokładnie i przystępnie wyjaśnione, co pozwoliło mi lepiej zrozumieć czekający mnie proces leczenia i przygotować się do zabiegu zarówno fizycznie, jak i psychicznie...",
     calosc:
       "Serdeczne podziękowania dla pana Kacpra za wyjątkową opiekę rehabilitacyjną, jaką otrzymałam od samego początku współpracy - jeszcze przed operacją. Już na pierwszym spotkaniu wszystko zostało mi dokładnie i przystępnie wyjaśnione, co pozwoliło mi lepiej zrozumieć czekający mnie proces leczenia i przygotować się do zabiegu zarówno fizycznie, jak i psychicznie. Rehabilitacja rozpoczęła się intensywnie i profesjonalnie zaraz po operacji (rekonstrukcja stawu kolanowego, 26.05), a cały plan był dostosowany do moich indywidualnych możliwości i potrzeb. Na każdym etapie czułam się zaopiekowana, a wykonywane ćwiczenia były oparte na rzetelnej wiedzy i doświadczeniu. Merytoryczny poziom pracy rehabilitanta, jego zaangażowanie oraz sposób prowadzenia terapii znacząco przyczyniły się do mojego szybkiego powrotu do sprawności - dziś, zaledwie kilka tygodni po zabiegu, chodzę już bez kul. Z pełnym przekonaniem polecam pana Kacpra - profesjonalizm i skuteczność. Nie zatrzymujemy się i pracujemy dalej.",
+  },
+  {
+    imie: "Ania",
+    tresc:
+      "Miałam problemy z rwą kulszową i ból promieniujący do prawej nogi, a dzięki terapii u pana Kacpra funkcjonuję bez bólu. Każda wizyta była prowadzona spokojnie, dokładnie i z wyjaśnieniem. Pełen profesjonalizm. Polecam.",
   },
 ];

@@ -1,367 +1,366 @@
-// największa szerokość księgi - do jej prawej krawędzi wyrównany jest też napis w nagłówku
-$ksiega-max: 77.5rem;
+// Sekcja opinii w układzie znanym z wizytówki Google:
+// po lewej podsumowanie (średnia ocena, źródła), po prawej jasne karty opinii.
 
-.section {
-  overflow: hidden;
+$zolty-google: #fbbc04; // gwiazdki
+$karta: #fffdf9; // tło karty - ciepła biel
+$karta-tekst: #33413a;
+$karta-linia: rgb(31 46 37 / 0.1);
+
+.layout {
+  display: grid;
+  gap: var(--head-gap);
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2.5rem, 4.5vw, 5rem);
+  }
+
+  @include up(xxl) {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  }
 }
 
-// etykieta sekcji po lewej, źródło opinii po prawej (na telefonie jedno pod drugim)
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  margin-bottom: clamp(1.5rem, 2.4vw, 2.25rem);
+// ---------- Podsumowanie ----------
+
+.summary {
+  display: grid;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+
+  // przy przewijaniu kart podsumowanie zostaje w widoku
+  @include up(lg) {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
 }
 
-.src {
+.score {
+  display: grid;
+  gap: 0.75rem;
+}
+
+// ocena i zaraz po niej gwiazdki: stoją na tej samej linii pisma co cyfry
+.scoreRow {
   display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  // księga jest wyśrodkowana i węższa niż kontener - napis kończy się równo z jej prawą krawędzią
-  margin-right: max(0px, (100% - #{$ksiega-max}) / 2);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  align-items: baseline;
+  gap: clamp(0.75rem, 1.2vw, 1rem);
+}
+
+.num {
+  font-family: var(--font-display);
+  font-size: fluid(64px, 96px);
+  font-weight: 350;
+  font-variation-settings: "SOFT" 50;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  // cyfry równej szerokości - przy naliczaniu oceny nic obok nie drga
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.note {
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 
 .stars {
   display: flex;
   flex: none;
-  gap: 0.2rem;
+  gap: 0.125rem;
 
   svg {
-    width: 0.75rem;
-    height: 0.75rem;
-    fill: var(--c-brass);
+    width: 0.9375rem;
+    height: 0.9375rem;
+    fill: $zolty-google;
   }
 }
 
-.stage {
-  position: relative;
+.starsBig {
+  gap: 0.1875rem;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
 }
 
-// wielki cudzysłów w tle
-.mark {
-  position: absolute;
-  top: -0.32em;
-  left: 50%;
-  font-family: var(--font-display);
-  font-size: clamp(18rem, 40vw, 44rem);
-  line-height: 1;
-  color: rgb(130 150 121 / 0.1);
-  transform: translateX(-50%);
-  pointer-events: none;
-  user-select: none;
-}
-
-// ---------- Księga ----------
-
-.book {
-  position: relative;
-  display: grid;
-  max-width: $ksiega-max;
-  margin-inline: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: rgb(38 56 45 / 0.92);
-
-  // rozkładówka: dwie strony, cień w zgięciu i cienka linia grzbietu
-  @include up(lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
-    &::before,
-    &::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      pointer-events: none;
-    }
-
-    &::before {
-      width: 6rem;
-      background: linear-gradient(
-        90deg,
-        rgb(0 0 0 / 0),
-        rgb(0 0 0 / 0.2) 49%,
-        rgb(0 0 0 / 0.2) 51%,
-        rgb(0 0 0 / 0)
-      );
-      transform: translateX(-50%);
-    }
-
-    &::after {
-      width: 1px;
-      background: var(--line);
+// kolejność gwiazdki w rzędzie - od niej zależy opóźnienie animacji
+.stars svg {
+  @for $n from 1 through 5 {
+    &:nth-child(#{$n}) {
+      --n: #{$n - 1};
     }
   }
 }
 
-.page {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+// Gwiazdki przy średniej ocenie zapalają się jedna po drugiej, gdy blok wjedzie w ekran
+.score[data-in] .starsBig svg {
+  animation: zapal 0.7s var(--ease) backwards;
+  animation-delay: calc(450ms + var(--n) * 150ms);
+}
+
+@keyframes zapal {
+  from {
+    fill: rgb(255 255 255 / 0.14);
+    transform: scale(0.5);
+  }
+}
+
+// Stany początkowe - tylko gdy JS działa i użytkownik nie prosi o ograniczenie ruchu
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .score:not([data-in]) .starsBig svg {
+    fill: rgb(255 255 255 / 0.14);
+  }
+
+  :global(html.js) .card:not([data-in]) {
+    opacity: 0;
+  }
+}
+
+.g {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+// nazwa Booksy pisana jak w ich znaku: małe litery, ciasno
+.booksy {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+
+// ---------- Karty ----------
+
+.list {
   min-width: 0;
-  padding: clamp(1.5rem, 3.4vw, 3rem) clamp(1.25rem, 4vw, 3.75rem);
 }
 
-.pageL {
-  perspective: 1400px;
-}
+.grid {
+  display: grid;
+  // karta ma własną wysokość - rozwinięcie jednej nie rozciąga sąsiednich
+  align-items: start;
+  gap: 0.75rem;
 
-// spis opinii - tylko na rozkładówce; na telefonie i tablecie zostają same opinie
-.pageR {
-  display: none;
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
 
-  @include up(lg) {
-    display: flex;
+  @include up(xxl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-// mała etykieta u góry strony: numer opinii po lewej, tytuł listy po prawej stronie księgi
-.run {
-  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.card {
+  padding: 1.25rem 1.25rem 1.125rem;
+  border-radius: 0.875rem;
+  background: $karta;
+  color: var(--c-deep);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.16),
+    0 12px 32px -12px rgb(0 0 0 / 0.35);
+
+  @include up(md) {
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+
+  // Wejście: karta wjeżdża, gdy pojawi się w ekranie; --d to opóźnienie względem sąsiednich
+  &[data-in] {
+    animation: wejscie 0.9s var(--ease) backwards;
+    animation-delay: var(--d, 0ms);
+
+    // gwiazdki zapalają się po kolei chwilę po karcie
+    .stars svg {
+      animation: gwiazdka 0.5s var(--ease) backwards;
+      animation-delay: calc(var(--d, 0ms) + 350ms + var(--n) * 70ms);
+    }
+  }
+
+  // na jasnej karcie mosiężna obwódka fokusu byłaby słabo widoczna
+  :focus-visible {
+    outline-color: var(--c-deep);
+  }
 }
 
-// Wszystkie opinie leżą w tej samej komórce siatki, jedna na drugiej: strona ma wysokość
-// najdłuższej z nich, więc przy zmianie opinii nic się nie przesuwa.
-.sheets {
-  display: grid;
-  flex: 1;
-  touch-action: pan-y;
+.hidden {
+  display: none;
 }
 
-.sheet {
-  display: flex;
-  grid-area: 1 / 1;
-  flex-direction: column;
-  visibility: hidden;
-  opacity: 0;
-  transform-origin: 100% 50%;
-  // poprzednia opinia gaśnie, zanim zniknie
-  transition:
-    opacity 0.35s var(--ease),
-    visibility 0s 0.35s;
+.hiddenMob {
+  @include down(md) {
+    display: none;
+  }
 }
 
-// kartka przewraca się od grzbietu
-.on {
-  visibility: visible;
-  opacity: 1;
-  transition: none;
-  animation: turn 0.8s var(--ease) backwards;
-}
-
-@keyframes turn {
+@keyframes wejscie {
   from {
     opacity: 0;
-    transform: rotateY(-16deg) translateX(10px);
+    transform: translateY(28px);
   }
 }
 
-.bq p {
-  font-family: var(--font-display);
-  font-weight: 350;
-  font-variation-settings: "SOFT" 50;
-  letter-spacing: -0.012em;
+@keyframes gwiazdka {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.meta {
+  display: grid;
+  flex: 1;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rate {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// znak źródła w rogu karty (tylko gdy opinia ma podane źródło)
+.from {
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: $karta-tekst;
+
+  .g {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+.text {
+  // pole tekstu zmienia wysokość płynnie przy „Więcej” / „Mniej”
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: $karta-tekst;
   text-wrap: pretty;
 }
 
-.s p {
-  font-size: fluid(24px, 34px);
-  line-height: 1.3;
+.clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
 }
 
-.m p {
-  font-size: fluid(20px, 26px);
-  line-height: 1.38;
-}
-
-.l p {
-  font-size: fluid(18px, 22px);
-  line-height: 1.46;
-}
-
-.sig {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-  margin-top: auto;
-  padding-top: 1.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.6;
-
-  &::before {
-    content: "";
-    width: 1.5rem;
-    height: 1px;
-    background: var(--c-brass);
-  }
-}
-
-// ---------- Nawigacja pod opinią ----------
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
-}
-
-.pn {
+.more {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  min-height: 3rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  transition: color 0.4s var(--ease);
+  // wygodny cel dla palca bez powiększania karty
+  min-height: 2.75rem;
+  margin-bottom: -0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-green);
+  text-decoration: underline;
+  text-decoration-color: $karta-linia;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.4s var(--ease);
 
   @include hover {
-    color: var(--c-brass);
-
-    .icoL {
-      transform: translateX(-4px);
-    }
-
-    .icoR {
-      transform: translateX(4px);
-    }
+    text-decoration-color: currentColor;
   }
 }
 
-.ico {
+// ---------- Przyciski pod kartami ----------
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.5rem, 2.6vw, 2.5rem);
+
+  @include down(sm) {
+    flex-direction: column;
+  }
+}
+
+// gdy opinii jest mało, „Pokaż więcej” potrzebny jest tylko na telefonie
+.showAllMob {
+  @include up(md) {
+    display: none;
+  }
+}
+
+.chev {
   width: 1.125rem;
   height: 1.125rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.6s var(--ease);
 }
 
-// Zatrzymaj / wznów. Pierścień wokół ikony odlicza czas do następnej opinii.
-.toggle {
-  position: relative;
-  display: grid;
+// lista rozwinięta: strzałka w górę
+.chevUp {
+  transform: rotate(180deg);
+}
+
+.showAll {
+  @include hover {
+    .chev {
+      transform: translateY(3px);
+    }
+
+    .chevUp {
+      transform: translateY(-3px) rotate(180deg);
+    }
+  }
+}
+
+// Biały przycisk ze znakiem Google - najmocniejszy akcent pod kartami.
+// Podwójna klasa, żeby wygrać z kolorami zwykłego .btn niezależnie od kolejności stylów.
+.google.google {
+  background: #fff;
+  color: var(--c-deep);
+
+  // wypełnienie po najechaniu kursorem
+  &::before {
+    background: var(--c-brass);
+  }
+}
+
+.gBtn {
   flex: none;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  color: var(--fg);
-  transition: color 0.4s var(--ease);
-
-  @include hover {
-    color: var(--c-brass);
-  }
-}
-
-.ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke-width: 1.5;
-  // odliczanie zaczyna się na górze pierścienia
-  transform: rotate(-90deg);
-}
-
-.ringTrack {
-  stroke: var(--line);
-}
-
-.ringOn {
-  stroke: var(--c-brass);
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ring var(--czas, 10s) linear forwards;
-}
-
-@keyframes ring {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-// pauza (kursor nad księgą, klawiatura, sekcja poza ekranem): odliczanie staje
-// i rusza dalej od tego samego momentu
-.paused .ringOn {
-  animation-play-state: paused;
-}
-
-.state {
-  width: 1.125rem;
-  height: 1.125rem;
-  fill: currentColor;
-}
-
-// ---------- Przejście do wszystkich opinii (pod księgą) ----------
-
-.all {
-  display: flex;
-  justify-content: center;
-  margin-top: clamp(1.5rem, 2.6vw, 2.5rem);
-}
-
-// ---------- Lista opinii (prawa strona księgi) ----------
-
-.row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.625rem;
-  width: 100%;
-  padding-block: 0.75rem;
-  text-align: left;
-  color: var(--muted);
-  transition: color 0.4s var(--ease);
-
-  @include hover {
-    color: var(--fg);
-  }
-}
-
-.rowOn {
-  color: var(--c-brass);
-
-  @include hover {
-    color: var(--c-brass);
-  }
-}
-
-.rName {
-  flex: none;
-  min-width: 4.6em;
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.rText {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 350;
-  line-height: 1.4;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  width: 1.25rem;
+  height: 1.25rem;
 }

@@ -43,7 +43,7 @@ export const site = {
     /** Wizytówka gabinetu w Google Maps, otwarta na zakładce z opiniami */
     opinieGoogle:
       "https://www.google.com/maps/place/Gabinet+Terapii+Manualnej+Kacper+%C5%81api%C5%84ski/@54.5780302,18.386171,1156m/data=!3m1!1e3!4m8!3m7!1s0x46fda5fbb3df0ac3:0xcf97335decf7c6b7!8m2!3d54.5780302!4d18.3887459!9m1!1b1!16s%2Fg%2F11vzdwjm1n",
-    /** Przycisk „Zobacz wszystkie opinie w Google” pod księgą opinii */
+    /** Przycisk „Wszystkie opinie w Google” pod kartami opinii */
     wszystkieOpinie:
       "https://www.google.com/maps/place/Gabinet+Terapii+Manualnej+Kacper+%C5%81api%C5%84ski/@54.5780302,18.386171,1156m/data=!3m1!1e3!4m8!3m7!1s0x46fda5fbb3df0ac3:0xcf97335decf7c6b7!8m2!3d54.5780302!4d18.3887459!9m1!1b1!16s%2Fg%2F11vzdwjm1n",
     instagram: "", // [UZUPEŁNIJ] - puste = nie pokazuj
